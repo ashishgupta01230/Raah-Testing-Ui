@@ -1,0 +1,6 @@
+
+All 3 apps served on one port: http://localhost:4200
+  Public site -> http://localhost:4200/
+  Admin       -> http://localhost:4200/admin
+  Member      -> http://localhost:4200/member
+
