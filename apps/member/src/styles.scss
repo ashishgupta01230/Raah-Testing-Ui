@@ -2,6 +2,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400;1,9..40,500;1,9..40,600;1,9..40,700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
   --bg-body: #F0F2F5;
@@ -140,3 +141,18 @@ button.pagination-btn,
 .thin-scrollbar::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
 .thin-scrollbar::-webkit-scrollbar-track { background: transparent; }
 .thin-scrollbar { scrollbar-width: thin; scrollbar-color: #d1d5db transparent; }
+
+app-me-hub,
+app-my-profile,
+app-edit-profile,
+app-profile-preview,
+app-change-role,
+app-deactivate-account,
+app-email-verify,
+app-my-route,
+app-route-edit,
+app-route-review,
+app-route-history {
+  font-family: 'Inter', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #0F172A;
+}

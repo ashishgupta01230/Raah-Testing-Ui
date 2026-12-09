@@ -17,3 +17,7 @@ export * from './lib/order.model';
 export * from './lib/team.model';
 export * from './lib/reset-password.model';
 export * from './lib/job.model';
+export * from './lib/raah-profile.model';
+export * from './lib/raah-route.model';
+export * from './lib/raah-lead.model';
+export * from './lib/raah-matching.model';

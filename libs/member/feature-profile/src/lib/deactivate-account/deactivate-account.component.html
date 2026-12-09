@@ -1,0 +1,122 @@
+<div class="mx-auto w-full max-w-2xl px-4 py-4 sm:px-6">
+  <app-raah-page-header title="Deactivate my account" backRoute="/me" />
+
+  @if (success()) {
+    <section class="rounded-xl border border-slate-200 bg-white p-6 text-center shadow-sm">
+      <div
+        class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-slate-700 ring-1 ring-slate-200"
+      >
+        <svg class="h-7 w-7" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path
+            fill-rule="evenodd"
+            d="M3 4.25A2.25 2.25 0 0 1 5.25 2h5.5A2.25 2.25 0 0 1 13 4.25v2a.75.75 0 0 1-1.5 0v-2a.75.75 0 0 0-.75-.75h-5.5a.75.75 0 0 0-.75.75v11.5c0 .414.336.75.75.75h5.5a.75.75 0 0 0 .75-.75v-2a.75.75 0 0 1 1.5 0v2A2.25 2.25 0 0 1 10.75 18h-5.5A2.25 2.25 0 0 1 3 15.75V4.25Z"
+            clip-rule="evenodd"
+          />
+          <path
+            fill-rule="evenodd"
+            d="M6 10a.75.75 0 0 1 .75-.75h9.44L13.22 6.28a.75.75 0 1 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.97-2.97H6.75A.75.75 0 0 1 6 10Z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </div>
+      <h2 class="mt-4 text-xl font-semibold text-slate-900">Your account has been deactivated</h2>
+      <p class="mt-2 text-sm text-slate-600">
+        Your profile is hidden, your route is off, and your connections are closed. You will be
+        signed out now.
+      </p>
+      <p class="mt-2 text-sm text-slate-600">
+        Changed your mind? Contact support to reactivate your account.
+      </p>
+      <button
+        type="button"
+        class="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-indigo-600 px-4 text-sm font-semibold text-white transition hover:bg-indigo-700 sm:w-auto"
+        (click)="goToLogin()"
+      >
+        Go to log in now
+      </button>
+      <p class="mt-2 text-xs text-slate-500">You will be redirected automatically in a few seconds.</p>
+    </section>
+  } @else {
+    <section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+      <h2 class="text-lg font-semibold text-slate-900">What happens when you deactivate</h2>
+      <ul class="mt-3 space-y-2 text-sm text-slate-700">
+        <li class="flex gap-2">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400"></span>
+          <span>Your profile is hidden from other members.</span>
+        </li>
+        <li class="flex gap-2">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400"></span>
+          <span>Your active route is turned off.</span>
+        </li>
+        <li class="flex gap-2">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400"></span>
+          <span>Pending connection requests are withdrawn.</span>
+        </li>
+        <li class="flex gap-2">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400"></span>
+          <span>Your connections are closed.</span>
+        </li>
+        <li class="flex gap-2">
+          <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400"></span>
+          <span>You are signed out of this device.</span>
+        </li>
+      </ul>
+
+      <div class="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700">
+        Your account is not deleted. Contact support if you want to reactivate it later.
+      </div>
+
+      @if (error()) {
+        <div class="mt-4">
+          <app-raah-banner tone="error" [message]="error() ?? ''" />
+        </div>
+      }
+      @if (!isOnline()) {
+        <div class="mt-4">
+          <app-raah-banner
+            tone="warning"
+            message="You are offline. Reconnect before deactivating your account."
+          />
+        </div>
+      }
+
+      <label class="mt-5 flex cursor-pointer items-start gap-3 text-sm text-slate-800">
+        <input
+          type="checkbox"
+          class="mt-0.5 h-4 w-4 rounded border-slate-300 accent-red-700"
+          [checked]="checked()"
+          (change)="toggleChecked($event)"
+        />
+        <span>I understand what will happen and want to deactivate my account.</span>
+      </label>
+
+      <button
+        type="button"
+        class="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-red-700 px-4 text-sm font-semibold text-white transition hover:bg-red-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+        [disabled]="!canDeactivate()"
+        (click)="openDialog()"
+      >
+        Deactivate my account
+      </button>
+
+      <a
+        routerLink="/me"
+        class="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-lg px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+      >
+        Keep my account
+      </a>
+    </section>
+  }
+</div>
+
+<app-raah-confirm-dialog
+  [open]="dialogOpen()"
+  title="Deactivate your account?"
+  message="This will turn off your route, withdraw pending requests, close your connections, and sign you out. This cannot be undone from the app."
+  confirmLabel="Deactivate account"
+  workingLabel="Deactivating\u2026"
+  tone="danger"
+  [loading]="saving()"
+  (confirmed)="deactivate()"
+  (cancelled)="closeDialog()"
+/>

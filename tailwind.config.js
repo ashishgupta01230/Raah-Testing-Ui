@@ -63,6 +63,7 @@ module.exports = {
       fontFamily: {
         heading: ['"Red Hat Display"', 'serif'],
         body: ['"DM Sans"', 'sans-serif'],
+        jakarta: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
       },
     },
   },

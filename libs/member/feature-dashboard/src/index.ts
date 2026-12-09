@@ -6,5 +6,4 @@ export * from './lib/network/network-shell.component';
 export * from './lib/network/network-direct.component';
 export * from './lib/network/network-indirect.component';
 export * from './lib/network/network-total.component';
-export * from './lib/withdrawal/withdrawal.component';
 export * from './lib/my-team/my-team-shell.component';

@@ -32,7 +32,10 @@
       "@org/member-detail": ["./libs/member-detail/src/index.ts"],
       "@org/member-data-access": ["./libs/member/data-access/src/index.ts"],
       "@org/member-ui-sidebar": ["./libs/member/ui-sidebar/src/index.ts"],
-      "@org/member-feature-dashboard": ["./libs/member/feature-dashboard/src/index.ts"]
+      "@org/member-feature-dashboard": ["./libs/member/feature-dashboard/src/index.ts"],
+      "@org/member-feature-profile": ["./libs/member/feature-profile/src/index.ts"],
+      "@org/member-feature-route": ["./libs/member/feature-route/src/index.ts"],
+      "@org/member-feature-leads": ["./libs/member/feature-leads/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

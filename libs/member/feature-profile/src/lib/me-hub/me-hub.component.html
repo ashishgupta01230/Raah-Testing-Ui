@@ -1,0 +1,208 @@
+<div class="mx-auto w-full max-w-5xl px-4 py-4 sm:px-6 lg:grid lg:grid-cols-3 lg:items-start lg:gap-6">
+  <div class="lg:col-span-1">
+    @if (error()) {
+      <app-raah-banner tone="error" [message]="error() ?? ''">
+        <button
+          type="button"
+          class="mt-2 inline-flex min-h-9 items-center rounded-lg bg-red-700 px-3 text-xs font-semibold text-white transition hover:bg-red-800"
+          (click)="retry()"
+        >
+          Try again
+        </button>
+      </app-raah-banner>
+    }
+
+    @if (loading() && !profile()) {
+      <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm" aria-hidden="true">
+        <div class="flex animate-pulse items-start gap-4">
+          <div class="h-[72px] w-[72px] shrink-0 rounded-full bg-slate-200"></div>
+          <div class="min-w-0 flex-1 space-y-2">
+            <div class="h-5 w-2/3 rounded bg-slate-200"></div>
+            <div class="h-5 w-24 rounded-full bg-slate-200"></div>
+            <div class="h-4 w-1/2 rounded bg-slate-200"></div>
+            <div class="h-3 w-1/3 rounded bg-slate-200"></div>
+          </div>
+        </div>
+        <div class="mt-4 h-11 rounded-lg bg-slate-200"></div>
+      </div>
+    } @else if (profile(); as me) {
+      <section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div class="flex items-start gap-4">
+          <app-raah-avatar size="md" [name]="me.fullName" [src]="photoSrc()" />
+          <div class="min-w-0 flex-1">
+            <h1 class="truncate text-lg font-semibold text-slate-900">{{ me.fullName }}</h1>
+            <div class="mt-1 flex flex-wrap items-center gap-2">
+              <span
+                [class]="roleChipClass()"
+                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset"
+              >
+                {{ me.journeyRole }}
+              </span>
+              @if (me.emailVerified) {
+                <span
+                  class="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-0.5 text-xs font-semibold text-green-700 ring-1 ring-inset ring-green-100"
+                >
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.86-9.36a.75.75 0 1 0-1.22-.88l-2.6 3.6-1.2-1.2a.75.75 0 1 0-1.06 1.06l1.82 1.82a.75.75 0 0 0 1.15-.09l3.1-4.3Z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  Verified
+                </span>
+              }
+            </div>
+            <p class="mt-2 text-sm font-medium text-slate-700">{{ ratingText() }}</p>
+            <p class="mt-0.5 text-xs text-slate-500">Member since {{ memberSince() }}</p>
+          </div>
+        </div>
+        <a
+          routerLink="/profile/edit"
+          class="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-indigo-200 bg-indigo-50 px-4 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+        >
+          Edit profile
+        </a>
+      </section>
+
+      @if (showSetup()) {
+        <div class="mt-3">
+          <app-raah-banner
+            tone="info"
+            message="Finish setting up your profile. Add a photo and mobile number so Saathis can recognize you."
+            [dismissible]="true"
+            (dismissed)="dismissSetup()"
+          />
+        </div>
+      }
+    }
+  </div>
+
+  <div class="mt-4 lg:col-span-2 lg:mt-0">
+    <nav
+      class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
+      aria-label="Account menu"
+    >
+      <a
+        routerLink="/profile/preview"
+        class="flex min-h-14 items-center justify-between gap-3 border-b border-slate-100 px-4 py-3 text-sm font-medium text-slate-800 transition hover:bg-slate-50 focus:outline-none focus-visible:bg-slate-50"
+      >
+        <span class="flex items-center gap-3">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-sky-50 text-sky-700">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />
+              <path
+                fill-rule="evenodd"
+                d="M.664 10.59a1.65 1.65 0 0 1 0-1.18 10 10 0 0 1 18.672 0 1.65 1.65 0 0 1 0 1.18 10 10 0 0 1-18.672 0ZM10 13.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </span>
+          How others see me
+        </span>
+        <svg class="h-5 w-5 text-slate-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path
+            fill-rule="evenodd"
+            d="M7.22 4.22a.75.75 0 0 1 1.06 0l5.25 5.25a.75.75 0 0 1 0 1.06l-5.25 5.25a.75.75 0 0 1-1.06-1.06L11.94 10 7.22 5.28a.75.75 0 0 1 0-1.06Z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </a>
+
+      <a
+        routerLink="/profile/role"
+        class="flex min-h-14 items-center justify-between gap-3 border-b border-slate-100 px-4 py-3 text-sm font-medium text-slate-800 transition hover:bg-slate-50 focus:outline-none focus-visible:bg-slate-50"
+      >
+        <span class="flex items-center gap-3">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-teal-50 text-teal-700">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path
+                d="M15.5 2A1.5 1.5 0 0 0 14 3.5v13a1.5 1.5 0 0 0 1.5 1.5h1a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 16.5 2h-1ZM9.5 6A1.5 1.5 0 0 0 8 7.5v9A1.5 1.5 0 0 0 9.5 18h1a1.5 1.5 0 0 0 1.5-1.5v-9A1.5 1.5 0 0 0 10.5 6h-1ZM3.5 10A1.5 1.5 0 0 0 2 11.5v5A1.5 1.5 0 0 0 3.5 18h1A1.5 1.5 0 0 0 6 16.5v-5A1.5 1.5 0 0 0 4.5 10h-1Z"
+              />
+            </svg>
+          </span>
+          Change journey role
+        </span>
+        <svg class="h-5 w-5 text-slate-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path
+            fill-rule="evenodd"
+            d="M7.22 4.22a.75.75 0 0 1 1.06 0l5.25 5.25a.75.75 0 0 1 0 1.06l-5.25 5.25a.75.75 0 0 1-1.06-1.06L11.94 10 7.22 5.28a.75.75 0 0 1 0-1.06Z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </a>
+
+      @for (item of upcoming; track item) {
+        <div
+          class="flex min-h-14 items-center justify-between gap-3 border-b border-slate-100 px-4 py-3 text-sm font-medium text-slate-500"
+          aria-disabled="true"
+        >
+          <span class="flex items-center gap-3">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-500">
+              <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path
+                  fill-rule="evenodd"
+                  d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm.75-11.25a.75.75 0 0 0-1.5 0v4.5a.75.75 0 0 0 1.5 0v-4.5ZM10 15a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </span>
+            {{ item }}
+          </span>
+          <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+            Soon
+          </span>
+        </div>
+      }
+
+      <a
+        routerLink="/profile/deactivate"
+        class="flex min-h-14 items-center justify-between gap-3 border-b border-slate-100 px-4 py-3 text-sm font-medium text-red-700 transition hover:bg-red-50 focus:outline-none focus-visible:bg-red-50"
+      >
+        <span class="flex items-center gap-3">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-red-50 text-red-700">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM8.28 7.22a.75.75 0 0 0-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 1 0 1.06 1.06L10 11.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L11.06 10l1.72-1.72a.75.75 0 0 0-1.06-1.06L10 8.94 8.28 7.22Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </span>
+          Deactivate my account
+        </span>
+        <svg class="h-5 w-5 text-red-300" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path
+            fill-rule="evenodd"
+            d="M7.22 4.22a.75.75 0 0 1 1.06 0l5.25 5.25a.75.75 0 0 1 0 1.06l-5.25 5.25a.75.75 0 0 1-1.06-1.06L11.94 10 7.22 5.28a.75.75 0 0 1 0-1.06Z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </a>
+
+      <button
+        type="button"
+        class="flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:bg-slate-50"
+        (click)="logout()"
+      >
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-600">
+          <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M3 4.25A2.25 2.25 0 0 1 5.25 2h5.5A2.25 2.25 0 0 1 13 4.25v2a.75.75 0 0 1-1.5 0v-2a.75.75 0 0 0-.75-.75h-5.5a.75.75 0 0 0-.75.75v11.5c0 .414.336.75.75.75h5.5a.75.75 0 0 0 .75-.75v-2a.75.75 0 0 1 1.5 0v2A2.25 2.25 0 0 1 10.75 18h-5.5A2.25 2.25 0 0 1 3 15.75V4.25Z"
+              clip-rule="evenodd"
+            />
+            <path
+              fill-rule="evenodd"
+              d="M6 10a.75.75 0 0 1 .75-.75h9.44L13.22 6.28a.75.75 0 1 1 1.06-1.06l4 4a.75.75 0 0 1 0 1.06l-4 4a.75.75 0 1 1-1.06-1.06l2.97-2.97H6.75A.75.75 0 0 1 6 10Z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </span>
+        Log out
+      </button>
+    </nav>
+
+    <p class="mt-4 px-1 text-center text-xs text-slate-500">Jaha Chaah Waha Raah</p>
+  </div>
+</div>
