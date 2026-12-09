@@ -1,4 +1,1 @@
-export const environment = {
-  production: true,
-  apiUrl: 'https://localhost:7056',
-};
+export { PRODUCTION_ENVIRONMENT as environment } from '@org/constants';

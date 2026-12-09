@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { AppLayoutComponent, SidebarNavItem, DASHBOARD_ICON, PROFILE_ICON, MEMBERS_ICON, ORDERS_ICON, TREE_ICON, REFERRAL_ICON } from '@org/layout';
+import { AppLayoutComponent, SidebarNavItem, DASHBOARD_ICON, PROFILE_ICON, MEMBERS_ICON, ORDERS_ICON, TREE_ICON, REFERRAL_ICON, LEADS_ICON } from '@org/layout';
 
 @Component({
   selector: 'app-member-layout',
@@ -22,17 +22,38 @@ export class MemberLayoutComponent {
       name: 'Dashboard',
       icon: DASHBOARD_ICON,
       section: 'MAIN',
-      path: '/',
+      path: '/home',
     },
     {
-      name: 'Profile Manager',
-      icon: PROFILE_ICON,
+      name: 'Leads',
+      icon: LEADS_ICON,
+      section: 'MAIN',
       subItems: [
-        { name: 'View Profile', path: '/view-profile' },
-        { name: 'Job Profile', path: '/profile' },
-        { name: 'Edit Profile', path: '/settings/edit-profile' },
+        { name: 'My Matches', path: '/leads' },
+        { name: 'Dismissed', path: '/leads/dismissed' },
+      ],
+    },
+    {
+      name: 'Me',
+      icon: PROFILE_ICON,
+      section: 'MAIN',
+      subItems: [
+        { name: 'Overview', path: '/me' },
+        { name: 'My Profile', path: '/profile' },
+        { name: 'Edit Profile', path: '/profile/edit' },
+        { name: 'How Others See Me', path: '/profile/preview' },
+        { name: 'Change Journey Role', path: '/profile/role' },
         { name: 'Welcome Letter', path: '/settings/welcome-letter' },
         { name: 'Documents', path: '/documents' },
+      ],
+    },
+    {
+      name: 'Route',
+      icon: LEADS_ICON,
+      section: 'MAIN',
+      subItems: [
+        { name: 'My Route', path: '/route' },
+        { name: 'Route History', path: '/route/history' },
       ],
     },
     {

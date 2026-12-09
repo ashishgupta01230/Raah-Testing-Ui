@@ -15,7 +15,7 @@ import { RouterModule } from '@angular/router';
         class="flex items-center gap-2 pl-0.5">
         <span class="flex h-7 w-7 items-center justify-center rounded-full bg-brand-500 text-[10px] font-bold text-black overflow-hidden shrink-0">
           @if (profileImageUrl()) {
-            <img [src]="profileImageUrl()" class="h-full w-full object-cover" />
+            <img [src]="profileImageUrl()" alt="" class="h-full w-full object-cover" />
           } @else {
             {{ initials() }}
           }

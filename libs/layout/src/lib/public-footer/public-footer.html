@@ -1,92 +1,160 @@
-<footer class="bg-brown-800 text-white">
-  <div class="max-w-7xl mx-auto px-4 py-12 lg:py-16">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-
+<footer class="border-t border-slate-300 bg-slate-100 font-jakarta">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-12">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,0.7fr))]">
       <div>
-        <a routerLink="/" class="flex items-center gap-2 mb-4">
-          <img src="/assets/logo.jpeg" alt="Raah" class="h-9 w-auto" />
+        <a routerLink="/" class="flex items-center gap-2.5" aria-label="RAAH home">
+          <span
+            class="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-700 text-white"
+            aria-hidden="true"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+          </span>
+          <span class="flex items-center gap-2">
+            <span class="text-lg font-extrabold tracking-tight text-slate-900">RAAH</span>
+            <span
+              class="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-600"
+            >
+              Commute Hub
+            </span>
+          </span>
         </a>
-        <p class="text-sm text-gray-400 leading-relaxed mb-4">
-          {{ 'footer.brand' | translate }}
+
+        <p class="mt-3 text-xs font-semibold uppercase tracking-wide text-emerald-700">
+          Jaha Chaah Waha Raah
         </p>
-        <div class="flex items-center gap-3">
-          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-saffron-500 hover:text-white transition-all text-sm" aria-label="Facebook">
-            <i class="fa fa-facebook" aria-hidden="true"></i>
-          </a>
-          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-saffron-500 hover:text-white transition-all text-sm" aria-label="Instagram">
-            <i class="fa fa-instagram" aria-hidden="true"></i>
-          </a>
-          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-saffron-500 hover:text-white transition-all text-sm" aria-label="YouTube">
-            <i class="fa fa-youtube-play" aria-hidden="true"></i>
-          </a>
-          <a href="https://wa.me/917340030647" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-gray-300 hover:bg-saffron-500 hover:text-white transition-all text-sm" aria-label="WhatsApp">
-            <i class="fa fa-whatsapp" aria-hidden="true"></i>
-          </a>
-        </div>
+        <p class="mt-3 max-w-sm text-sm leading-relaxed text-slate-600">
+          Find the person before the journey. Decide the journey together.
+        </p>
+        <p class="mt-3 max-w-sm text-xs leading-relaxed text-slate-500">
+          A pre-journey route-matching community. Not a taxi or ride-hailing service.
+          Commuters coordinate directly.
+        </p>
       </div>
 
-      <div>
-        <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">{{ 'footer.quickLinks' | translate }}</h4>
-        <ul class="space-y-2.5">
-          <li><a routerLink="/" class="text-sm text-gray-400 hover:text-saffron-500 transition-colors">{{ 'nav.home' | translate }}</a></li>
-          <li><a routerLink="/about" class="text-sm text-gray-400 hover:text-saffron-500 transition-colors">{{ 'nav.about' | translate }}</a></li>
-          <li><a routerLink="/contact" class="text-sm text-gray-400 hover:text-saffron-500 transition-colors">{{ 'nav.contact' | translate }}</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">{{ 'footer.services' | translate }}</h4>
-        <ul class="space-y-2.5">
-          <li><span class="text-sm text-gray-400 transition-colors">Fresh Vegetables</span></li>
-          <li><span class="text-sm text-gray-400 transition-colors">Seasonal Fruits</span></li>
-          <li><span class="text-sm text-gray-400 transition-colors">Leafy Greens</span></li>
-          <li><span class="text-sm text-gray-400 transition-colors">Root Vegetables</span></li>
-          <li><span class="text-sm text-gray-400 transition-colors">Exotic &amp; Specialty Produce</span></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-4">{{ 'footer.contactInfo' | translate }}</h4>
-        <ul class="space-y-3">
-          <li class="flex items-start gap-2.5">
-            <i class="fa fa-map-marker text-saffron-500 mt-0.5 text-sm" aria-hidden="true"></i>
-            <span class="text-sm text-gray-400">GD College ke samane wali gali, back side Mela Maidan,<br>sec 7 Kudi Housing board jodhpur 342008</span>
-          </li>
+      <nav aria-labelledby="footer-product">
+        <h2 id="footer-product" class="text-sm font-semibold text-slate-900">Product</h2>
+        <ul class="mt-4 space-y-1">
           <li>
-            <a href="tel:+917340230647" class="flex items-center gap-2.5 text-sm text-gray-400 hover:text-saffron-500 transition-colors">
-              <i class="fa fa-phone text-saffron-500 text-sm" aria-hidden="true"></i>
-              +91 7340230647
+            <a
+              routerLink="/"
+              fragment="how-it-works"
+              class="inline-flex min-h-11 items-center text-sm text-slate-600 transition-colors hover:text-emerald-700"
+            >
+              How it works
             </a>
           </li>
           <li>
-            <a href="tel:+917340030647" class="flex items-center gap-2.5 text-sm text-gray-400 hover:text-saffron-500 transition-colors">
-              <i class="fa fa-phone text-saffron-500 text-sm" aria-hidden="true"></i>
-              +91 7340030647
+            <a
+              routerLink="/"
+              fragment="roles"
+              class="inline-flex min-h-11 items-center text-sm text-slate-600 transition-colors hover:text-emerald-700"
+            >
+              Saathi or Raahi
             </a>
           </li>
           <li>
-            <a href="mailto:mobinkhan0508786@gmail.com" class="flex items-center gap-2.5 text-sm text-gray-400 hover:text-saffron-500 transition-colors">
-              <i class="fa fa-envelope text-saffron-500 text-sm" aria-hidden="true"></i>
-              mobinkhan0508786@gmail.com
+            <a
+              routerLink="/"
+              fragment="corridors"
+              class="inline-flex min-h-11 items-center text-sm text-slate-600 transition-colors hover:text-emerald-700"
+            >
+              Example corridors
             </a>
           </li>
-          <li class="flex items-start gap-2.5">
-            <i class="fa fa-clock-o text-saffron-500 mt-0.5 text-sm" aria-hidden="true"></i>
-            <span class="text-sm text-gray-400">Mon - Sat: 9:00 AM - 7:00 PM</span>
+          <li>
+            <a
+              routerLink="/"
+              fragment="safety"
+              class="inline-flex min-h-11 items-center text-sm text-slate-600 transition-colors hover:text-emerald-700"
+            >
+              Safety and privacy
+            </a>
           </li>
         </ul>
-      </div>
+      </nav>
 
+      <nav aria-labelledby="footer-account">
+        <h2 id="footer-account" class="text-sm font-semibold text-slate-900">Account</h2>
+        <ul class="mt-4 space-y-1">
+          <li>
+            <a
+              routerLink="/login"
+              class="inline-flex min-h-11 items-center text-sm text-slate-600 transition-colors hover:text-emerald-700"
+            >
+              Log in
+            </a>
+          </li>
+          <li>
+            <a
+              routerLink="/signup"
+              class="inline-flex min-h-11 items-center text-sm text-slate-600 transition-colors hover:text-emerald-700"
+            >
+              Create account
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-legal">
+        <h2 id="footer-legal" class="text-sm font-semibold text-slate-900">Legal</h2>
+        <ul class="mt-4 space-y-1">
+          <li>
+            <a
+              routerLink="/terms"
+              class="inline-flex min-h-11 items-center text-sm text-slate-600 transition-colors hover:text-emerald-700"
+            >
+              Terms of Use
+            </a>
+          </li>
+          <li>
+            <a
+              routerLink="/privacy"
+              class="inline-flex min-h-11 items-center text-sm text-slate-600 transition-colors hover:text-emerald-700"
+            >
+              Privacy Policy
+            </a>
+          </li>
+          <li>
+            <a
+              routerLink="/privacy"
+              class="inline-flex min-h-11 items-center text-sm text-slate-600 transition-colors hover:text-emerald-700"
+            >
+              Safety Guidelines
+            </a>
+          </li>
+        </ul>
+      </nav>
     </div>
-  </div>
 
-  <div class="border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 pt-4 pb-24 sm:pb-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-      <p class="text-xs text-gray-500">&copy; {{ year }} Raah. {{ 'footer.copyright' | translate }}</p>
-      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-gray-500">
-        <a routerLink="/privacy" class="hover:text-saffron-500 transition-colors">{{ 'footer.privacy' | translate }}</a>
-        <a routerLink="/terms" class="hover:text-saffron-500 transition-colors">{{ 'footer.terms' | translate }}</a>
-        <a routerLink="/contact" class="hover:text-saffron-500 transition-colors">{{ 'footer.refund' | translate }}</a>
+    <div class="mt-10 border-t border-slate-300 pt-6">
+      <div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3">
+        <p class="text-sm leading-relaxed text-red-800">
+          <i class="fa fa-exclamation-circle mr-2" aria-hidden="true"></i>
+          In an emergency, call 112. RAAH does not provide emergency services.
+        </p>
+      </div>
+
+      <div
+        class="mt-6 flex flex-col items-start justify-between gap-3 text-xs text-slate-500 sm:flex-row sm:items-center"
+      >
+        <p class="max-w-2xl leading-relaxed">
+          RAAH is a pre-journey route-matching community. Not a taxi or ride-hailing
+          service. Commuters coordinate directly.
+        </p>
+        <p class="shrink-0">
+          © {{ year }} RAAH Mobility Network · India · English
+        </p>
       </div>
     </div>
   </div>

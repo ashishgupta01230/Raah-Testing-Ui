@@ -136,7 +136,7 @@ button.pagination-btn,
 
 /* ── Public site motion ───────────────────────────────────────────── */
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 
 .public-layout { overflow-x: clip; }
 

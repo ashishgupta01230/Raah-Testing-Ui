@@ -1,0 +1,119 @@
+<div class="mx-auto w-full max-w-3xl px-4 py-4 sm:px-6">
+  <app-raah-page-header title="Route history" backRoute="/route" />
+
+  @if (!isOnline()) {
+    <div class="mb-3">
+      <app-raah-banner tone="warning" message="No connection. Showing saved data only." />
+    </div>
+  }
+
+  @if (error()) {
+    <app-raah-banner tone="error" [message]="error() ?? ''">
+      <button
+        type="button"
+        class="mt-2 inline-flex min-h-9 items-center rounded-lg bg-red-700 px-3 text-xs font-semibold text-white transition hover:bg-red-800"
+        (click)="retry()"
+      >
+        Try again
+      </button>
+    </app-raah-banner>
+  }
+
+  @if (loading()) {
+    <div class="space-y-3" aria-hidden="true">
+      @for (item of [1, 2, 3]; track item) {
+        <div class="animate-pulse rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div class="h-5 w-1/2 rounded bg-slate-200"></div>
+          <div class="mt-2 h-4 w-1/3 rounded bg-slate-100"></div>
+          <div class="mt-3 h-16 rounded bg-slate-100"></div>
+        </div>
+      }
+    </div>
+  } @else if (isEmpty()) {
+    <section class="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center shadow-sm">
+      <p class="text-sm text-slate-600">No past routes yet.</p>
+      <a
+        routerLink="/route"
+        class="mt-3 inline-flex min-h-11 items-center justify-center rounded-lg bg-indigo-600 px-5 text-sm font-semibold text-white transition hover:bg-indigo-700"
+      >
+        Go to My route
+      </a>
+    </section>
+  } @else {
+    <div class="space-y-3">
+      @for (route of items(); track route.routeId) {
+        <section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="min-w-0">
+              <h2 class="truncate text-sm font-semibold text-slate-900">
+                {{ route.routeNumber }}
+              </h2>
+              <p class="text-xs text-slate-500">
+                Version {{ route.versions[0]?.versionNo ?? 1 }}
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span
+                [class]="typeClass(route.routeType)"
+                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset"
+              >
+                {{ route.routeType }}
+              </span>
+              <span
+                [class]="statusClass(route.status)"
+                class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ring-inset"
+              >
+                {{ statusLabel(route.status) }}
+              </span>
+            </div>
+          </div>
+
+          <ul class="mt-3 space-y-3">
+            @for (version of route.versions; track version.versionNo) {
+              <li class="rounded-lg bg-slate-50 p-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <p class="text-sm font-medium text-slate-800">
+                    {{ version.startCity?.name ?? 'Start city' }}
+                    <span aria-hidden="true">&rarr;</span>
+                    {{ version.endCity?.name ?? 'End city' }}
+                  </p>
+                  <span class="text-xs font-semibold text-slate-500">v{{ version.versionNo }}</span>
+                </div>
+                <p class="mt-1 text-xs text-slate-500">
+                  @if (version.activatedAtUtc) {
+                    Active {{ date(version.activatedAtUtc) }}
+                    @if (version.deactivatedAtUtc) {
+                      &ndash; {{ date(version.deactivatedAtUtc) }}
+                    }
+                  } @else if (version.deactivatedAtUtc) {
+                    Switched off {{ date(version.deactivatedAtUtc) }}
+                  } @else {
+                    Not activated
+                  }
+                </p>
+                @if (version.changeReason) {
+                  <p class="mt-0.5 text-xs text-slate-400">
+                    {{ changeReason(version.changeReason) }}
+                  </p>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+
+    @if (nextCursor()) {
+      <div class="mt-4 flex justify-center">
+        <button
+          type="button"
+          class="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-60"
+          [disabled]="loadingMore() || !isOnline()"
+          (click)="showMore()"
+        >
+          {{ loadingMore() ? 'Loading�' : 'Show more' }}
+        </button>
+      </div>
+    }
+  }
+</div>

@@ -1,3 +1,8 @@
-.font-heading {
-  font-family: 'Red Hat Display', serif;
+:host {
+  display: block;
+}
+
+:host ::ng-deep a:focus-visible {
+  outline: 2px solid #047857;
+  outline-offset: 2px;
 }
